@@ -1,53 +1,79 @@
-# Research Note: TiffinRocket Review Classification
+# Research Note: TiffinRocket Customer Review Classification
 
 ## 1. What I Compared
 
-I considered different approaches for classifying customer reviews into themes and sentiments.
+I compared two approaches for classifying customer reviews into themes and sentiments:
 
-| Approach | Theme Accuracy | Sentiment Accuracy | Cost per 1,000 Reviews | Notes |
-|---|---:|---:|---|---|
-| Keywords and Rules | 86.33% | 82.33% | Very Low | Fast, simple and does not require model training. |
-| Trained ML Model | Not implemented | Not implemented | Not measured | Could learn patterns from labelled reviews but requires training and evaluation. |
-| AI Model | Not implemented | Not implemented | Not measured | Can understand complex language but may involve API costs. |
+1. Rule-based classification using keywords and predefined conditions.
+2. Machine Learning using TF-IDF and Logistic Regression.
 
-The rule-based approach was evaluated using all 600 labelled reviews. A separate train-test split was not used.
+The dataset contained 1,496 reviews, including 600 labelled reviews and 896 unlabelled reviews.
 
-## 2. Labels
+I used an 80:20 split of the 600 labelled reviews:
+- Development/Training set: 480 reviews
+- Held-out test set: 120 reviews
 
-I used the 600 labelled reviews provided in the dataset to understand common words, phrases and patterns associated with different themes and sentiments.
+Both approaches were evaluated on the same 120 test reviews. Logistic Regression was trained using the 480 development reviews, while the rule-based classifier used predefined rules.
 
-The remaining 896 unlabelled reviews were available for classification and weekly reporting.
+### Model Comparison Results
 
-I did not manually change the original labels. Some reviews contained ambiguous wording, spelling mistakes, Hinglish expressions and multiple complaints, which made classification challenging.
+| Approach | Theme Accuracy | Sentiment Accuracy | Cost |
+|---|---:|---:|---|
+| Keywords and Rules | 88.33% | 81.67% | Low |
+| TF-IDF + Logistic Regression | 87.50% | 85.83% | Low |
+| AI Model | Not implemented | Not implemented | Not measured |
+
+The results show that rule-based classification performed slightly better for theme prediction, while Logistic Regression performed better for sentiment prediction.
+
+## 2. Labels and Dataset
+
+I used the 600 labelled reviews provided in the dataset. The remaining 896 unlabelled reviews were available for classification and weekly complaint reporting.
+
+The reviews contained different writing styles, spelling mistakes, Hinglish expressions, sarcasm and multiple complaints in a single sentence.
+
+I used the labelled reviews to understand common patterns and develop classification rules. I did not manually modify the original labels.
 
 ## 3. What I Chose and Why
 
-I selected a rule-based classification approach using Python because it is simple, fast and cost-effective. It uses predefined keywords, regular expressions and sentiment-related conditions to identify the main complaint theme and sentiment.
+I selected rule-based classification as the main implementation because it is simple, fast and does not require model training or external API services.
 
-For approximately 2,000 reviews per week, this approach can process reviews quickly without requiring expensive APIs or model training. Although it has limitations in understanding complex sentences, it provides a practical starting solution.
+It achieved 88.33% theme accuracy and 81.67% sentiment accuracy on the held-out test set. Although Logistic Regression achieved better sentiment accuracy, the rule-based approach is easier to understand, maintain and modify.
+
+For approximately 2,000 reviews per week, the rule-based approach provides a practical and cost-effective solution. Logistic Regression can be considered as an alternative or future improvement.
 
 ## 4. Where It Goes Wrong
 
-Some examples where the classifier makes incorrect predictions are:
+Some limitations observed during development were:
 
-1. **"Rider was rude when I asked why he was late and momos reached after 45 minutes."**  
-   The actual theme is late delivery, but the classifier predicts rude staff because it detects the word "rude" first.
+1. **Multiple complaints:** A review mentioning both a rude rider and late delivery may be classified using only the first matching keyword.
 
-2. **"Amazing speed, my dal makhani took 70 minutes. Amazing service."**  
-   The actual theme is late delivery, but the classifier may miss it because the delivery-time expression is not included in its keyword list.
+2. **Sarcasm:** A sentence such as "Amazing speed, my food took 70 minutes" may be interpreted as positive even though the customer is complaining.
 
-3. **"3rd time this month. Too much oil in the veg thali. Uninstalling."**  
-   The classifier may incorrectly identify this as a price complaint because the phrase "too much" is included in the price keywords.
+3. **Context and spelling variations:** Hinglish expressions, spelling mistakes and words with different meanings can cause incorrect predictions.
 
-These examples show that keyword-based classification can struggle with sarcasm, multiple complaints and phrases that have different meanings depending on context.
+These limitations show that keyword-based classification cannot always understand the complete context of a customer review.
 
-## 5. One Number That Shows It Works
+## 5. Results and Conclusion
 
-The current evaluation on 600 labelled reviews produced:
+The evaluation produced the following results on 120 held-out reviews:
 
-- Theme Accuracy: **86.33%**
-- Sentiment Accuracy: **82.33%**
-- Overall Accuracy: **74.17%**
+- Rule-based theme accuracy: 88.33%
+- Rule-based sentiment accuracy: 81.67%
+- Logistic Regression theme accuracy: 87.50%
+- Logistic Regression sentiment accuracy: 85.83%
 
-The results show that the rule-based approach can identify many common customer complaints and their sentiments. Further improvements can be made by adding more contextual rules and handling multiple complaints more effectively.
+Overall, both approaches performed well on the test set. Rule-based classification was slightly better at identifying complaint themes, while Logistic Regression was better at identifying sentiments.
+
+The evaluation provides a useful comparison, although further testing on a completely untouched dataset would provide stronger evidence of generalisation.
+
+## 6. Future Improvements
+
+With more time, I would:
+
+- Improve sarcasm and Hinglish detection.
+- Handle multiple complaints in a single review.
+- Experiment with more machine learning algorithms.
+- Collect additional labelled reviews.
+- Evaluate the system on a completely new dataset.
+- Improve sentiment classification, especially for positive and neutral reviews.
 
