@@ -111,4 +111,31 @@ Working code you understand beats clever code you can't explain. Good luck.
 
 ## Your notes
 
-_Write here._
+### 1. How to Run
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run tests:
+
+python -m pytest
+
+Evaluate classification:
+
+python evaluate.py
+
+### 2. Challenges Faced
+
+The main challenge was identifying customer complaints written in different ways. Reviews contained spelling mistakes, Hinglish, sarcasm and multiple complaints. I used keyword matching, regular expressions and sentiment rules to handle these variations.
+
+### 3. Future Improvements
+
+- Train and compare machine learning models.
+- Improve sarcasm and Hinglish detection.
+- Handle multiple complaints in one review.
+- Add more test cases and improve accuracy.
+
+### 4. AI Tool Usage
+
+I used ChatGPT to understand the assignment, explore classification approaches, debug errors and improve documentation. I tested the implementation locally and verified the results.
